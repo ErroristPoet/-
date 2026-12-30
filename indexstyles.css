@@ -1,13 +1,14 @@
 /* Reset styles to remove default margins and paddings */
-* {
-  margin: auto;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  text-align: center;
-  font-family: 'Baskerville', serif;
+  margin: 0;
+  padding: 0;
 }
 
-html, body {
+html,
+body {
   height: 100%;
 }
 
@@ -17,36 +18,48 @@ body {
   justify-content: center;  /* Vertical centering */
   align-items: center;      /* Horizontal centering */
   background-color: #000000;
+  color: #ffffff;
+  font-family: 'Baskerville', 'Times New Roman', serif;
   text-align: left;
 }
 
 /* Main content container */
-.main,p {
+.main,
+p {
   width: 100%;
   max-width: 1200px;
-  padding: 0 20px;  /* Padding to push text slightly away from the left */
-  margin: 0 auto;   /* Center content horizontally */
+  padding: 0 20px;
 }
 
-/* Circular button styling */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* Circular button: black background, white border, white font */
 .circular-button {
-  width: 12rem;
-  height: 12rem;
+  position: relative;
+  width: 10rem;
+  height: 10rem;
   border-radius: 50%;
-  border: 2px solid rgb(255, 255, 255);
-  background-color: black;
-  color: rgb(255, 255, 255);
+  border: 2px solid #ffffff;
+  background-color: #000000;
+  color: #ffffff;
   font-size: 1.5rem;
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 1.5rem auto;
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  opacity: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .circular-button a {
-  color: rgb(0, 0, 0);
+  color: #ffffff;
   text-decoration: none;
   width: 100%;
   height: 100%;
@@ -55,59 +68,30 @@ body {
   align-items: center;
 }
 
-/* Button hover effect */
+/* Hover effect */
 .circular-button:hover {
-  background-color: rgb(0, 0, 0);
-  color: rgb(255, 255, 255);
-  border-color: rgb(255, 255, 255);
+  background-color: #111111;
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 .circular-button:hover a {
-  color: rgb(255, 255, 255);
+  color: #ffffff;
 }
 
-
-body {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-family: 'Times New Roman', serif;
-  background-color: #000000;
+/* Optional: apply one of these classes if you want the roll-in animation */
+.circular-button.roll-in-right {
+  animation: rollInFromRight 0.8s ease-out forwards;
 }
 
-.main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+.circular-button.roll-in-left {
+  animation: rollInFromLeft 0.8s ease-out forwards;
 }
 
-.circular-button {
-  width: 10rem;
-  height: 10rem;
-  border-radius: 50%;
-  border: 2px solid black;
-  font-size: 1.5rem;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: black;
-  color: rgb(0, 0, 0);
-  cursor: pointer;
-  opacity: 0; /* Start hidden */
-  position: relative;
-}
-
-.circular-button a {
-  color: rgb(0, 0, 0);
-  text-decoration: none;
-}
-
-/* Keyframes for rolling in from the right */
 @keyframes rollInFromRight {
   0% {
     transform: translateX(100vw) rotate(0deg);
-    opacity: 1;
+    opacity: 0;
   }
   100% {
     transform: translateX(0) rotate(360deg);
@@ -115,11 +99,10 @@ body {
   }
 }
 
-/* Keyframes for rolling in from the left */
 @keyframes rollInFromLeft {
   0% {
     transform: translateX(-100vw) rotate(0deg);
-    opacity: 1;
+    opacity: 0;
   }
   100% {
     transform: translateX(0) rotate(-360deg);
