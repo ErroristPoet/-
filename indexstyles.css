@@ -12,6 +12,7 @@ body {
   height: 100%;
 }
 
+footer 
 body {
   display: flex;
   flex-direction: column;
@@ -20,7 +21,7 @@ body {
   background-color: #000000;
   color: #ffffff;
   font-family: 'Baskerville', 'Times New Roman', serif;
-  text-align: left;
+  text-align: center;
 }
 
 /* Main content container */
