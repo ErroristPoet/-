@@ -3,6 +3,8 @@
 }
 
 body, html {
+    color: rgb(255, 255, 255);
+    background-color: #000000;
     min-height: 100vh;
     margin: auto;
     padding-left: 10px;
@@ -13,11 +15,12 @@ text-align: justify;
 text-justify: auto;
 }
 
+
 footer {
     position: sticky;
     bottom: 0;
     width: 100%;
-    background-color: #ffffff;
+    background-color: #000000;
     text-align: center;
     padding: 10px;
 }
