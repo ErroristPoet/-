@@ -35,7 +35,7 @@ body {
   border-radius: 50%;
   border: 2px solid rgb(255, 255, 255);
   background-color: black;
-  color: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
   font-size: 1.5rem;
   display: flex;
   justify-content: center;
