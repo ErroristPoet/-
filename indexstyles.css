@@ -1,19 +1,10 @@
-/* Reset styles to remove default margins and paddings */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 html,
 body {
-  height: 100%;
+  min-height: 100%;
 }
 
-footer 
 body {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;  /* Vertical centering */
@@ -22,7 +13,7 @@ body {
   color: #ffffff;
   font-family: 'Baskerville', 'Times New Roman', serif;
   text-align: center;
-}
+
 
 /* Main content container */
 .main,
